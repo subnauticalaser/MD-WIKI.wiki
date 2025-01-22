@@ -1,0 +1,66 @@
+# Script Policies!
+As a Replacement for the old '**Identity**' System, we made '**PolicyIdentity**' Instead!
+
+```diff
++ CoreScriptPolicySecurity - Identity Level 3
++ PluginPolicySecurity - Identity Level 1
+```
+
+
+# Services!
+To use Service(s) in the Script, you are required to use '**GetService**' in the '**plugin**' Global Variable!
+
+```lua
+local PolicyService = plugin:GetService('PolicyService') -- table
+local CoreScript = plugin:GetService('CoreScriptService') -- ERROR, CANNOT ACCESS SERVICE!
+```
+
+
+## Services
+
+### PolicyService
+
+Description: Controls the Policy Of the Script runned it! \
+Security: ``PluginSecurity`` \
+Functions:
+
+#### GetPolicyInfo
+Gets the Information about what Information from the Policy runned it!\
+Exsample: 
+```lua
+local Information = PolicyService:GetPolicyInfo() -- Returns: table: Identity: The identity number of what runned it; Name: The name of the Identity that Runned it!
+```
+
+
+### CoreScriptService
+
+Description: Used by CoreScripts too perform tasks needed in the Script! \
+Security: ``CoreScriptPolicySecurity`` \
+LockedSecurity: ``Yes`` \
+Functions:
+
+#### require
+Bypasses Module needing to check Identity! \
+Exsample:
+```lua
+local require = CoreScriptService:require(script.System32.System32) -- table
+```
+
+#### loadPlugin
+Loads a Plugin by just its Path! \
+Exsample:
+```lua
+local loadPlugin = CoreScriptService:loadPlugin('SubnauticaLaser/Plugins/test.lua')
+```
+
+### loadstringAtCoreScript
+Runs a Script as a CoreScript! \
+Exsample:
+```lua
+CoreScriptService:loadstringAtCoreScript("local identity, name = CoreScript:GetService('PolicyService'):GetPolicyInfo(); print(identity, name) -- 3 CoreScriptSecurity", script.CoreScripts.CoreUtilites.Ping_Topbar)
+```
+
+
+# Tags
+
+``SecurityLocked``: Used to make it so, when Enabled, cannot use Service any other than the Acutal Identity Provided!
