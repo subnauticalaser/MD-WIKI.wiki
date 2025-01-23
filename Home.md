@@ -80,6 +80,21 @@ end, {
 ```
 
 
+### TestService
+
+Description: Used to perform Tests like, the UNC Test. \
+Security: ``PluginSecurity`` \
+
+
+#### RunUNCTest
+
+Description: Runs the UNC Test.
+Exsample:
+```lua
+TestService:RunUNCTest()
+```
+
+
 # Tags
 
 ``SecurityLocked``: Used to make it so, when Enabled, cannot use Service any other than the Acutal Identity Provided!
