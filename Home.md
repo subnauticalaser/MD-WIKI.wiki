@@ -63,7 +63,7 @@ CoreScriptService:loadstringAtCoreScript("local identity, name = CoreScript:GetS
 
 ### ScriptHelperDebuggerService
 Description: Helps the CoreScripts, control the envirement of the Plugins, and other CoreScripts. \
-Security: ``CoreScriptPolicySecurity``` \
+Security: ``CoreScriptPolicySecurity`` \
 SecurityLocked: ``Yes`` \
 Functions:
 
