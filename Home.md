@@ -25,7 +25,7 @@ Security: ``PluginSecurity`` \
 Functions:
 
 #### GetPolicyInfo
-Gets the Information about what Information from the Policy runned it!\
+Description: Gets the Information about what Information from the Policy runned it!\
 Exsample: 
 ```lua
 local Information = PolicyService:GetPolicyInfo() -- Returns: table: Identity: The identity number of what runned it; Name: The name of the Identity that Runned it!
@@ -40,24 +40,43 @@ LockedSecurity: ``Yes`` \
 Functions:
 
 #### require
-Bypasses Module needing to check Identity! \
+Description: Bypasses Module needing to check Identity! \
 Exsample:
 ```lua
 local require = CoreScriptService:require(script.System32.System32) -- table
 ```
 
 #### loadPlugin
-Loads a Plugin by just its Path! \
+Description: Loads a Plugin by just its Path! \
 Exsample:
 ```lua
 local loadPlugin = CoreScriptService:loadPlugin('SubnauticaLaser/Plugins/test.lua')
 ```
 
-### loadstringAtCoreScript
-Runs a Script as a CoreScript! \
+#### loadstringAtCoreScript
+Description: Runs a Script as a CoreScript! \
 Exsample:
 ```lua
 CoreScriptService:loadstringAtCoreScript("local identity, name = CoreScript:GetService('PolicyService'):GetPolicyInfo(); print(identity, name) -- 3 CoreScriptSecurity", script.CoreScripts.CoreUtilites.Ping_Topbar)
+```
+
+
+### ScriptHelperDebuggerService
+Description: Helps the CoreScripts, control the envirement of the Plugins, and other CoreScripts. \
+Security: ``CoreScriptPolicySecurity``` \
+SecurityLocked: ``Yes`` \
+Functions:
+
+
+#### GiveOwnGlobals
+Description: Gives the Function its own Globals by just its function and table. \
+Exsample:
+```lua
+ScriptHelperDebuggerService:GiveOwnGlobals(function()
+     print('Attempting to read Plugin: ' .. tostring(plugin.Name)) -- Attempting to read Plugin: GG
+end, {
+    plugin = {Name = 'GG'}
+})
 ```
 
 
