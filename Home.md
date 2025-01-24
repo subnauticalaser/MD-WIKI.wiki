@@ -3,6 +3,7 @@ As a Replacement for the old '**Identity**' System, we made '**PolicyIdentity**'
 
 ```diff
 + CoreScriptPolicySecurity - Identity Level 3
++ AddonPolicySecurity - Identity Level 2
 + PluginPolicySecurity - Identity Level 1
 ```
 
@@ -83,16 +84,72 @@ end, {
 ### TestService
 
 Description: Used to perform Tests like, the UNC Test. \
-Security: ``PluginSecurity`` \
+Security: ``PluginSecurity``
 
 
 #### RunUNCTest
 
-Description: Runs the UNC Test.
+Description: Runs the UNC Test. \
 Exsample:
 ```lua
 TestService:RunUNCTest()
 ```
+
+#### RunVulnerabilityTestV1
+
+Description: Runs the Vulnerability Test - V1 \
+Exsample:
+```lua
+TestService:RunVulnerabilityTestV1()
+```
+
+#### RunVulnerabilityTestV2
+
+Description: Runs the Vulnerability Test - V2 \
+Exsample:
+```lua
+TestService:RunVulnerabilityTestV2()
+```
+
+
+
+
+### GameService
+
+Security: ``PluginSecurity``
+
+
+#### GetPiggyService
+
+Description: Returns a table, that has verius functions that can be used to help you, make your script. \
+Exsample:
+```lua
+local PiggyService = GameService:GetPiggyService()
+```
+
+
+##### PiggyService
+
+Functions:
+
+###### GetItemsFolder
+
+Description: Gets the ItemsFolder. Works in book 1 and 2. \
+Exsample:
+```lua
+local ItemsFolder: Folder = PiggyService:GetItemsFolder()
+```
+
+
+###### TranslateItemByInstance
+
+Description: Translate the Item from its Instance Provided. WARNING: Please Report any Errors, or missing Items from this Function in the #issues Section, or in the Official Discord Server. \
+Exsample:
+```lua
+local Red_Keycard_Name: string = PiggyService:TranslateItemByInstance(ItemsFolder:GetChildren()[1])
+```
+
+
 
 
 # Tags
