@@ -181,7 +181,8 @@ RobloxUNCCreatorService:ToggleTitle()
 Description: Register an event that will be fired, at a point on the Test. \
 Members: 
  * **Start** - Fires on when, the Test Starts! \
- * **TestFailed** - [BETA]: Fires when a Test Fails! \
+ * **TestFailed** - [BETA]: Fires when a Test Fails!
+
 Exsample:
 ```lua
 RobloxUNCCreatorService:RegisterOn('Start', function()
