@@ -217,7 +217,7 @@ RobloxUNCCreatorService:StartAllTests()
 
 ### RobloxPromptService
 
-Description: Used by the Addons and CoreScripts of the Script, to send out a Roblox ErrorPrompt.
+Description: Used by the Addons and CoreScripts of the Script, to send out a Roblox ErrorPrompt. \
 Security: ``AddonSecurity``
 
 
