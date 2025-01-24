@@ -150,6 +150,70 @@ local Red_Keycard_Name: string = PiggyService:TranslateItemByInstance(ItemsFolde
 ```
 
 
+### RobloxUNCCreatorService
+
+Description: Used to create UNC Test Copies! \
+Security: ``PluginSecurity``\
+Functions:
+
+
+#### SetName
+
+Description: Set the Name of what is printed like: 'Executor Vun Test'. \
+Exsample:
+```lua
+RobloxUNCCreatorService:SetName('Executor Vun Test')
+```
+
+
+#### ToggleTitle
+
+Description: Toggles whether, 'Roblox UNC Test API - ' should be printed with the Name. \
+Default: true \
+Exsample:
+```lua
+RobloxUNCCreatorService:ToggleTitle()
+```
+
+
+#### RegisterOn
+
+Description: Register an event that will be fired, at a point on the Test. \
+Members: 
+ * **Start** - Fires on when, the Test Starts! \
+ * **TestFailed** - [BETA]: Fires when a Test Fails! \
+Exsample:
+```lua
+RobloxUNCCreatorService:RegisterOn('Start', function()
+     print('GGs, Test Started!')
+end)
+```
+
+
+#### AddTestToPos
+
+Description: Adds a Test to the List of Tests that will be Executed. NOTE: use the 2nd parameter to set the Position of the Test, Default Set to the lenght of Tests by Default! \
+Exsample:
+```lua
+RobloxUNCCreatorService:AddTestToPos({
+    Name = 'Players:ReportAbuse', -- Required: This Feild is Required for the Test!
+    func = function() -- Optional: if no 'function' provided, will print with the 'No-Test' Emoji!
+         Players:ReportAbuse()
+    end
+})
+```
+
+
+#### StartAllTests
+
+Description: Starts all of the Tests in order, you added them in. \
+Exsample:
+```lua
+RobloxUNCCreatorService:StartAllTests()
+```
+
+
+
 
 
 # Tags
